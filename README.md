@@ -46,7 +46,7 @@ An AI-powered desktop meeting assistant for Windows, macOS, and Linux. AI Meetin
                       │                   │
                       │ Every ~5 seconds  │
                       │ • PowerShell      │
-                      │ • OS Window       │
+                      │ • Process ID      │
                       │ • Title Matching  │
                       └─────────┬─────────┘
                                 ▼
