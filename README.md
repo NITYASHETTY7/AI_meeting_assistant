@@ -124,19 +124,6 @@ An AI-powered desktop meeting assistant for Windows, macOS, and Linux. AI Meetin
                                     │ Transcription      │
                                     └─────────┬──────────┘
                                               │
-                              ┌───────────────┴───────────────┐
-                              │                               │
-                              ▼                               ▼
-                    ┌───────────────────┐           ┌───────────────────┐
-                    │ Hallucination     │           │ Speaker           │
-                    │ Filtering         │           │ Processing        │
-                    └─────────┬─────────┘           └─────────┬─────────┘
-                              │                               │
-                              └───────────────┬───────────────┘
-                                              ▼
-                                    ┌────────────────────┐
-                                    │  Clean Transcript  │
-                                    └─────────┬──────────┘
                                               ▼    
                                     ┌────────────────────┐
                                     │   Zustand / UI     │
