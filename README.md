@@ -140,7 +140,7 @@ An AI-powered desktop meeting assistant for Windows, macOS, and Linux. AI Meetin
                       └────────────┴──────────┴──────────┴─────────────┘
                              ┌────────────────┼────────────────┐
                              ▼                ▼                ▼
-                           Summary        Action Items       AI Insights
+                           Summary        Action Items       Key decisions
                              └────────────────┼────────────────┘
                                               │
                                     ┌──────────────────────┐
