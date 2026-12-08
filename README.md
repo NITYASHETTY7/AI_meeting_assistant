@@ -163,6 +163,12 @@ An AI-powered desktop meeting assistant for Windows, macOS, and Linux. AI Meetin
                                    ┌──────────────────────┐
                                    │   AI Response Layer  │
                                    └──────────┬───────────┘
+                      ┌───────────────────────┼────────────────────────┐
+                      │            │          │          │             │
+                      ▼            ▼          ▼          ▼             ▼
+                    OpenAI       Gemini    Anthropic   OpenRouter   Custom Provider
+                      │            │          │          │             │
+                      └────────────┴──────────┴──────────┴─────────────┘
                              ┌────────────────┼────────────────┐
                              ▼                ▼                ▼
                            Summary        Action Items       AI Insights
@@ -175,43 +181,6 @@ An AI-powered desktop meeting assistant for Windows, macOS, and Linux. AI Meetin
                                     ┌────────────────────┐
                                     │   SQLite Storage   │
                                     └────────────────────┘
-
-
-    ┌──────────────────────────────────────────────────────────────────────────────┐
-    │                         AI PROCESSING PIPELINE                               │
-    └──────────────────────────────────────────────────────────────────────────────┘
-
-                              Clean Transcript
-                                      │
-                                      ▼
-                         ┌─────────────────────────┐
-                         │ AI Provider Abstraction │
-                         └────────────┬────────────┘
-                                      │
-              ┌───────────────────────┼────────────────────────┐
-              │            │          │          │             │
-              ▼            ▼          ▼          ▼             ▼
-           OpenAI       Gemini    Anthropic   OpenRouter   Custom Provider
-              │            │          │          │             │
-              └────────────┴──────────┴──────────┴─────────────┘
-                                      │
-                                      ▼
-                           ┌──────────────────────┐
-                           │   AI Response Layer  │
-                           └──────────┬───────────┘
-                                      │
-                     ┌────────────────┼────────────────┐
-                     │                │                │
-                     ▼                ▼                ▼
-                 Summary        Action Items       AI Insights
-                     │                │                │
-                     └────────────────┼────────────────┘
-                                      │
-                                      ▼
-                                 AI Chat
-                                      │
-                                      ▼
-                              SQLite Persistence
 
 
     ┌──────────────────────────────────────────────────────────────────────────────┐
