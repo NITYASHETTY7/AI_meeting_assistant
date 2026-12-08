@@ -155,10 +155,21 @@ An AI-powered desktop meeting assistant for Windows, macOS, and Linux. AI Meetin
                                     │  Clean Transcript  │
                                     └─────────┬──────────┘
                                               │
-                                              ▼
+                                              ▼    
                                     ┌────────────────────┐
                                     │   Zustand / UI     │
                                     └─────────┬──────────┘
+                                              ▼
+                                   ┌──────────────────────┐
+                                   │   AI Response Layer  │
+                                   └──────────┬───────────┘
+                             ┌────────────────┼────────────────┐
+                             ▼                ▼                ▼
+                           Summary        Action Items       AI Insights
+                             └────────────────┼────────────────┘
+                                              │
+                                              ▼
+                                          AI Chat
                                               │
                                               ▼
                                     ┌────────────────────┐
