@@ -28,42 +28,35 @@ An AI-powered desktop meeting assistant for Windows, macOS, and Linux. AI Meetin
     ┌──────────────────────────────────────────────────────────────────────────────┐
     │                         AI MEETING ASSISTANT                                 │
     │                         Desktop Application                                  │
-    └──────────────────────────────────────────────────────────────────────────────┘
-                                      │
-                    ┌─────────────────┴─────────────────┐
-                    │                                   │
-                    ▼                                   ▼
-          ┌───────────────────┐               ┌───────────────────┐
-          │   React Renderer  │  Inter        │  Electron Main    │
-          │                   │  process      │     Process       │
-          │ • Dashboard       │ Communication │                   │
-          │ • Meeting UI      │◄───── IPC ───►│ • OS APIs         │
-          │ • Live Transcript │               │ • Audio Capture   │
-          │ • AI Chat         │               │ • Meeting Detect. │
-          │ • Settings        │               │ • Database        │
-          │ • Meeting History │               │ • Credentials     │
-          └─────────┬─────────┘               └─────────┬─────────┘
-                    │                                   │
-                    ▼                                   ▼
-          ┌───────────────────┐               ┌───────────────────┐
-          │  Zustand Store    │               │ Meeting Detection │
-          │                   │               │                   │
-          │ • Meeting State   │               │ Every ~5 seconds  │
-          │ • Recording State │               │ • PowerShell      │
-          │ • Transcript      │               │ • OS Window       │
-          │ • AI Provider     │               │ • Title Matching  │
-          │ • UI State        │               └─────────┬─────────┘
-          └─────────┬─────────┘                         │
-                    │                                   ▼
-                    │                          ┌───────────────────┐
-                    │                          │ Meeting Detected  │
-                    │                          └─────────┬─────────┘
-                    │                                    │
-                    │                                    ▼
-                    │                          ┌───────────────────┐
-                    │                          │ OS Notification   │
-                    │                          └───────────────────┘                                   
-                    ▼                             
+    └──────────────────────────────────────────────────────────────────────────────┘     
+                     ┌───────────────────┐
+                     │  Electron Main    │
+                     │     Process       │
+                     │                   │
+                     │ • OS APIs         │
+                     │ • Audio Capture   │
+                     │ • Meeting Detect. │
+                     │ • Database        │
+                     │ • Credentials     │
+                     └─────────┬─────────┘
+                               │
+                               ▼
+                      ┌───────────────────┐
+                      │ Meeting Detection │
+                      │                   │
+                      │ Every ~5 seconds  │
+                      │ • PowerShell      │
+                      │ • OS Window       │
+                      │ • Title Matching  │
+                      └─────────┬─────────┘
+                                ▼
+                       ┌───────────────────┐
+                       │ Meeting Detected  │
+                       └─────────┬─────────┘
+                                 ▼
+                       ┌───────────────────┐
+                       │ OS Notification   │
+                       └───────────────────┘                                                             
     ┌──────────────────────────────────────────────────────────────────────────────┐
     │                           AUDIO PIPELINE                                     │
     └──────────────────────────────────────────────────────────────────────────────┘
@@ -105,13 +98,7 @@ An AI-powered desktop meeting assistant for Windows, macOS, and Linux. AI Meetin
                     Ignore /              Audio Buffer
                        Wait                    │
                                                ▼
-                                    ┌────────────────────┐
-                                    │ ~300 ms Pre-Roll   │
-                                    │      Buffer        │
-                                    └─────────┬──────────┘
-                                              │
-                                              ▼
-                                    Continue Capturing
+                                      Continue Capturing
                                               │
                                               ▼
                                     ┌────────────────────┐
@@ -119,7 +106,7 @@ An AI-powered desktop meeting assistant for Windows, macOS, and Linux. AI Meetin
                                     └─────────┬──────────┘
                                               │
                                               ▼
-                                    Start Silence Timer
+                                     Start Silence Timer
                                               |
                                        ┌──────┴───────┐
                                        |              |
