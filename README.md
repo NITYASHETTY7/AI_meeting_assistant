@@ -63,9 +63,8 @@ An AI-powered desktop meeting assistant for Windows, macOS, and Linux. AI Meetin
                     │                          ┌───────────────────┐
                     │                          │ OS Notification   │
                     │                          └───────────────────┘
-                    │
-                    │
-                    ▼
+                    │                                    ▼
+                    │                               
     ┌──────────────────────────────────────────────────────────────────────────────┐
     │                           AUDIO PIPELINE                                     │
     └──────────────────────────────────────────────────────────────────────────────┘
@@ -107,7 +106,7 @@ An AI-powered desktop meeting assistant for Windows, macOS, and Linux. AI Meetin
                          ▼                      ▼
                     Ignore /              Audio Buffer
                        Wait                    │
-                                              ▼
+                                               ▼
                                     ┌────────────────────┐
                                     │ ~300 ms Pre-Roll   │
                                     │      Buffer        │
@@ -118,27 +117,26 @@ An AI-powered desktop meeting assistant for Windows, macOS, and Linux. AI Meetin
                                               │
                                               ▼
                                     ┌────────────────────┐
-                                    │ Silence Detection  │
-                                    │      Timer         │
+                                    │ Silence Detected   │
                                     └─────────┬──────────┘
                                               │
                                               ▼
-                                    Silence > Duration
-                                              │
-                                              ▼
+                                    Start Silence Timer
+                                              |
+                                       ┌──────┴───────┐
+                                       |              |
+                                   < 800 ms       >= 800 ms
+                                       |              |
+                                       ▼              ▼
+                              Speech resumes   Finalize Audio
+                                Reset Timer      Segment
+                                      |              |
+                                      ▼              ▼
+                               Continue Buffer  Whisper STT
+                                                    │
+                                                    ▼
                                     ┌────────────────────┐
-                                    │ Utterance          │
-                                    │ Finalized          │
-                                    └─────────┬──────────┘
-                                              │
-                                              ▼
-                                    ┌────────────────────┐
-                                    │    Whisper STT     │
-                                    └─────────┬──────────┘
-                                              │
-                                              ▼
-                                    ┌────────────────────┐
-                                    │ Transcript Segment │
+                                    │ Transcription      │
                                     └─────────┬──────────┘
                                               │
                               ┌───────────────┴───────────────┐
@@ -154,7 +152,6 @@ An AI-powered desktop meeting assistant for Windows, macOS, and Linux. AI Meetin
                                     ┌────────────────────┐
                                     │  Clean Transcript  │
                                     └─────────┬──────────┘
-                                              │
                                               ▼    
                                     ┌────────────────────┐
                                     │   Zustand / UI     │
@@ -174,38 +171,31 @@ An AI-powered desktop meeting assistant for Windows, macOS, and Linux. AI Meetin
                            Summary        Action Items       AI Insights
                              └────────────────┼────────────────┘
                                               │
-                                              ▼
-                                          AI Chat
-                                              │
-                                              ▼
-                                    ┌────────────────────┐
-                                    │   SQLite Storage   │
-                                    └────────────────────┘
+                                    ┌──────────────────────┐
+                                    │ Meeting templates    │
+                                    └──────────┬───────────┘
+                  ┌────────────────────────────┼─────────────────────────────┐
+                  │            │               │              │              │
+                  ▼            ▼               ▼              ▼              ▼
+              Interview   Client meeting    1:1 review   Team recap      Default 
+                  │            │               │               │             │
+                  └────────────┴───────────────┴───────────────┴─────────────┘
+                                               │
+                                               ▼
+                                            AI Chat
+                                               │
+                                               ▼
+                                 ┌──────────────────────┐
+                                 │  SQLite DB/storage   │
+                                 │                      │
+                                 │ • Meetings           │
+                                 │ • Transcripts        │
+                                 │ • Summaries          │
+                                 │ • Action Items       │
+                                 │ • Meeting Metadata   │
+                                 └──────────-───────────┘
 
-
-    ┌──────────────────────────────────────────────────────────────────────────────┐
-    │                         DATA & SECURITY                                      │
-    └──────────────────────────────────────────────────────────────────────────────┘
-
-                         ┌──────────────────────┐
-                         │      SQLite DB       │
-                         │                      │
-                         │ • Meetings           │
-                         │ • Transcripts        │
-                         │ • Summaries          │
-                         │ • Action Items       │
-                         │ • Meeting Metadata   │
-                         └──────────┬───────────┘
-                                    │
-                                    ▼
-                         ┌──────────────────────┐
-                         │    Drizzle ORM       │
-                         │                      │
-                         │ Type-safe DB Access  │
-                         └──────────────────────┘
-
-
-                         API Keys / Credentials
+                        AI API Keys / Credentials
                                     │
                                     ▼
                          ┌──────────────────────┐
