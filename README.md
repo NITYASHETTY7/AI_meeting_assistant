@@ -82,7 +82,6 @@ An AI-powered desktop meeting assistant for Windows, macOS, and Linux. AI Meetin
                                     ▼
                          ┌────────────────────────────────────────-
                          │  PCM(Pulse Code Modulation) Audio      │
-                         │    16 kHz / Mono                       │
                          └──────────┬─────────────────────────────┘
                                     │
                                     ▼
