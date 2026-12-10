@@ -22,7 +22,6 @@ An AI-powered desktop meeting assistant for Windows, macOS, and Linux. AI Meetin
 - Tailwind CSS
 - Zustand (state management)
 - Better SQLite3 + Drizzle ORM (local database)
-- pnpm
 
 ## 🏗️ System Architecture
     ┌──────────────────────────────────────────────────────────────────────────────┐
